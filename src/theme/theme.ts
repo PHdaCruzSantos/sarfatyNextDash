@@ -1,24 +1,23 @@
 import { createTheme } from '@mui/material/styles';
 
-// Brand Colors
 const colors = {
   primary: {
-    main: '#0A3D2E', // Verde escuro forte
+    main: '#0d926aff', 
     light: '#145240',
-    dark: '#00291E',
+    dark: '#04553fff',
   },
   secondary: {
-    main: '#D4AF37', // Dourado
-    light: '#E6C55A',
+    main: '#D4AF37', 
+    light: '#e6b30fff',
     dark: '#B39020',
   },
   background: {
-    light: '#FAF9F6', // Creme claro
-    dark: '#1C1C1E', // Cinza bem escuro
+    light: '#FAF9F6', 
+    dark: '#1c2214ff', 
   },
   paper: {
-    light: '#FFFFFF',
-    dark: '#2C2C2E',
+    light: '#e4fce6ff',
+    dark: '#0a240cff',
   }
 };
 
