@@ -37,7 +37,6 @@ export const Dashboard: React.FC = () => {
             onLocationChange={handleLocationChange}
           />
           
-          {/* Additional info placeholder */}
           <Box sx={{ mt: 3, p: 2, bgcolor: 'background.default', borderRadius: 2, border: 1, borderColor: 'divider' }}>
             <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 'bold' }}>
               {t('dashboard.systemStatus')}
@@ -54,6 +53,7 @@ export const Dashboard: React.FC = () => {
         <Grid size={{ xs: 12, md: 8 }}>
           <MachineMap 
             location={selectedLocation}
+            locations={iotData.locations}
             machines={iotData.machines}
           />
         </Grid>
