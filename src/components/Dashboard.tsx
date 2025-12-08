@@ -4,11 +4,13 @@ import { LocationFilter } from './LocationFilter';
 import { MachineMap } from './MachineMap';
 import iotDataRaw from '../db/iot_data.json';
 import type { IotData } from '../types';
+import { useTranslation } from 'react-i18next';
 
 const iotData = iotDataRaw as IotData;
 
 export const Dashboard: React.FC = () => {
   const [selectedLocationId, setSelectedLocationId] = useState<string>('');
+  const { t } = useTranslation();
   
   const handleLocationChange = (locationId: string) => {
     setSelectedLocationId(locationId);
@@ -20,10 +22,10 @@ export const Dashboard: React.FC = () => {
     <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
       <Box sx={{ mb: 4 }}>
         <Typography variant="h4" component="h1" gutterBottom sx={{ fontWeight: 'bold', color: 'primary.main' }}>
-          Operations Overview
+          {t('dashboard.title')}
         </Typography>
         <Typography variant="subtitle1" color="text.secondary">
-          Monitor machine status across all manufacturing plants and logistics centers.
+          {t('dashboard.subtitle')}
         </Typography>
       </Box>
 
@@ -38,13 +40,13 @@ export const Dashboard: React.FC = () => {
           {/* Additional info placeholder */}
           <Box sx={{ mt: 3, p: 2, bgcolor: 'background.default', borderRadius: 2, border: 1, borderColor: 'divider' }}>
             <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 'bold' }}>
-              System Status
+              {t('dashboard.systemStatus')}
             </Typography>
             <Typography variant="body2" color="success.main">
-              ● All Systems Operational
+              {t('dashboard.operational')}
             </Typography>
             <Typography variant="caption" display="block" sx={{ mt: 1, color: 'text.secondary' }}>
-              Last updated: {new Date().toLocaleTimeString()}
+              {t('dashboard.lastUpdated', { time: new Date().toLocaleTimeString() })}
             </Typography>
           </Box>
         </Grid>

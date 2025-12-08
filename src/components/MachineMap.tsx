@@ -3,6 +3,7 @@ import { Box, Typography, Paper, useTheme } from '@mui/material';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
 import type { Location, Machine } from '../types';
+import { useTranslation } from 'react-i18next';
 
 interface MachineMapProps {
   location: Location | undefined;
@@ -11,6 +12,7 @@ interface MachineMapProps {
 
 export const MachineMap: React.FC<MachineMapProps> = ({ location, machines }) => {
   const theme = useTheme();
+  const { t } = useTranslation();
   
   // Filter machines for the current location if one is selected
   const activeMachines = location 
@@ -69,19 +71,19 @@ export const MachineMap: React.FC<MachineMapProps> = ({ location, machines }) =>
         </Box>
         
         <Typography variant="h4" component="h2" gutterBottom sx={{ fontWeight: 'bold', color: 'text.primary' }}>
-          {location ? location.name : 'All Locations'}
+          {location ? location.name : t('filters.allLocations')}
         </Typography>
         
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mt: 1 }}>
           <PrecisionManufacturingIcon color="secondary" />
           <Typography variant="h6" color="text.secondary">
-            {machineCount} Machines Operating
+            {machineCount} {t('map.machinesOperating')}
           </Typography>
         </Box>
 
         {!location && (
           <Typography variant="body2" sx={{ mt: 2, color: 'text.disabled' }}>
-            Select a location to view specific details
+            {t('map.selectToView')}
           </Typography>
         )}
       </Box>

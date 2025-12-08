@@ -1,0 +1,23 @@
+{
+  "app": {
+    "title": "Sarfaty NextDash",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "footer": "© {{year}} Sarfaty NextDash. All rights reserved - PH da Cruz Santos."
+  },
+  "dashboard": {
+    "title": "Operations Overview",
+    "subtitle": "Monitor machine status across all manufacturing plants and logistics centers.",
+    "systemStatus": "System Status",
+    "operational": "● All Systems Operational",
+    "lastUpdated": "Last updated: {{time}}"
+  },
+  "filters": {
+    "allLocations": "All Locations",
+    "selectLocation": "Select Location"
+  },
+  "map": {
+    "machinesOperating": "Machines Operating",
+    "selectToView": "Select a location to view specific details"
+  }
+}
