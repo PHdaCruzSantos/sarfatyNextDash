@@ -19,5 +19,23 @@
   "map": {
     "machinesOperating": "Máquinas em Operação",
     "selectToView": "Selecione uma localização para ver detalhes específicos"
+  },
+  "table": {
+    "machineName": "Nome da Máquina",
+    "type": "Tipo",
+    "status": "Status",
+    "lastReading": "Última Leitura",
+    "history": "Histórico",
+    "date": "Data",
+    "value": "Valor",
+    "unit": "Unidade",
+    "noMachines": "Nenhuma máquina encontrada",
+    "noTelemetry": "Nenhum dado de telemetria disponível"
+  },
+  "status": {
+    "operating": "Operando",
+    "stopped": "Parado",
+    "maintenance": "Manutenção",
+    "error": "Erro"
   }
 }

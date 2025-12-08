@@ -19,5 +19,23 @@
   "map": {
     "machinesOperating": "Machines Operating",
     "selectToView": "Select a location to view specific details"
+  },
+  "table": {
+    "machineName": "Machine Name",
+    "type": "Type",
+    "status": "Status",
+    "lastReading": "Last Reading",
+    "history": "History",
+    "date": "Date",
+    "value": "Value",
+    "unit": "Unit",
+    "noMachines": "No machines found",
+    "noTelemetry": "No telemetry data available"
+  },
+  "status": {
+    "operating": "Operating",
+    "stopped": "Stopped",
+    "maintenance": "Maintenance",
+    "error": "Error"
   }
 }

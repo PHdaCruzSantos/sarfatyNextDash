@@ -39,6 +39,7 @@ export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, mac
   const mapStyle = theme.palette.mode === 'dark' 
     ? "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json" 
     : "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
+    
 
   useEffect(() => {
     if (location && locationCoordinates[location.name]) {

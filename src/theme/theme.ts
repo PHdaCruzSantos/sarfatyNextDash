@@ -12,7 +12,7 @@ const colors = {
     dark: '#B39020',
   },
   background: {
-    light: '#FAF9F6', 
+    light: '#95b46cce', 
     dark: '#1c2214ff', 
   },
   paper: {
