@@ -7,7 +7,7 @@ import {
 } from 'recharts';
 import type { Telemetry } from '../../types';
 
-interface WidgetProps {
+export interface WidgetProps {
   data?: Telemetry[];
   title?: string;
   type?: string;
@@ -65,20 +65,60 @@ export const KpiWidget: React.FC<{ label: string; value: string | number; unit?:
   );
 };
 
-export const ChartWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area' }> = ({ type, title, data = [] }) => {
+export const TimeSeriesWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area' }> = ({ type, title, data = [] }) => {
   const { t } = useTranslation();
-  const chartData = data.map(d => ({
-    time: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    value: d.value,
-    unit: d.unit
-  })).reverse();
-
-  const unit = chartData.length > 0 ? chartData[0].unit : '';
-
   const theme = useTheme();
 
-  const primaryColor = theme.palette.primary.main;
-  const secondaryColor = theme.palette.secondary.main;
+  interface ChartPoint {
+    time: string;
+    formattedTime: string;
+    unit: string;
+    [key: string]: string | number;
+  }
+  
+  const pivotedData = useMemo(() => {
+    const groupedByTime: Record<number, ChartPoint> = {};
+    const machines = new Set<string>();
+
+    data.forEach(d => {
+      const timeKey = new Date(d.timestamp).getTime();
+      const machineKey = d.machineName || 'default';
+      machines.add(machineKey);
+
+      if (!groupedByTime[timeKey]) {
+        groupedByTime[timeKey] = {
+          time: d.timestamp,
+          formattedTime: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          unit: d.unit,
+          [`value_${machineKey}`]: d.value
+        };
+      } else {
+        groupedByTime[timeKey][`value_${machineKey}`] = d.value;
+      }
+    });
+
+    return {
+      data: Object.values(groupedByTime).sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime()),
+      machines: Array.from(machines),
+      unit: data.length > 0 ? data[0].unit : ''
+    };
+  }, [data]);
+
+  const { data: chartData, machines, unit } = pivotedData;
+  const isMultiMachine = machines.length > 1 && machines[0] !== 'default';
+
+  const getMachineColor = (index: number) => {
+    const colors = [
+      theme.palette.primary.main,
+      theme.palette.secondary.main,
+      theme.palette.error.main,
+      theme.palette.info.main,
+      theme.palette.success.main,
+      theme.palette.warning.main,
+    ];
+    return colors[index % colors.length];
+  };
+
   const gridColor = theme.palette.divider;
 
   const renderChart = () => {
@@ -87,7 +127,7 @@ export const ChartWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area'
         return (
           <LineChart data={chartData} margin={{ top: 10, right: 30, left: 10, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
-            <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
+            <XAxis dataKey="formattedTime" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
             <YAxis 
               tick={{ fontSize: 11, fill: '#666' }} 
               tickLine={false} 
@@ -96,18 +136,32 @@ export const ChartWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area'
             />
             <RechartsTooltip 
               contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', borderRadius: 8, border: '1px solid #eee', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-              itemStyle={{ color: primaryColor, fontWeight: 'bold' }}
               labelStyle={{ color: '#666', marginBottom: 4 }}
-              formatter={(value: number) => [`${value.toFixed(2)} ${unit}`, t('table.value')]}
+              formatter={(value: number, name: string) => {
+                 const machineName = name.replace('value_', '');
+                 const label = machineName === 'default' ? t('table.value') : machineName;
+                 return [`${value.toFixed(2)} ${unit}`, label];
+              }}
             />
-            <Line type="monotone" dataKey="value" stroke={primaryColor} strokeWidth={3} dot={{ r: 3, fill: primaryColor }} activeDot={{ r: 6, strokeWidth: 0 }} />
+            {machines.map((machine, index) => (
+              <Line 
+                key={machine}
+                type="monotone" 
+                dataKey={`value_${machine}`} 
+                stroke={getMachineColor(index)} 
+                strokeWidth={isMultiMachine ? 2 : 3} 
+                dot={!isMultiMachine ? { r: 3, fill: getMachineColor(index) } : false} 
+                activeDot={{ r: 6, strokeWidth: 0 }} 
+                name={machine}
+              />
+            ))}
           </LineChart>
         );
       case 'bar':
         return (
           <BarChart data={chartData} margin={{ top: 10, right: 30, left: 10, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
-            <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
+            <XAxis dataKey="formattedTime" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
             <YAxis 
               tick={{ fontSize: 11, fill: '#666' }} 
               tickLine={false} 
@@ -115,26 +169,39 @@ export const ChartWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area'
               label={{ value: unit, angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fill: '#666', fontSize: 12 } }}
             />
             <RechartsTooltip 
-              cursor={{ fill: 'rgba(0,0,0,0.03)' }}
-              contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', borderRadius: 8, border: '1px solid #eee', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-              itemStyle={{ color: secondaryColor, fontWeight: 'bold' }}
-              labelStyle={{ color: '#666', marginBottom: 4 }}
-              formatter={(value: number) => [`${value.toFixed(2)} ${unit}`, t('table.value')]}
+               contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', borderRadius: 8, border: '1px solid #eee', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
+               labelStyle={{ color: '#666', marginBottom: 4 }}
+               formatter={(value: number, name: string) => {
+                 const machineName = name.replace('value_', '');
+                 const label = machineName === 'default' ? t('table.value') : machineName;
+                 return [`${value.toFixed(2)} ${unit}`, label];
+               }}
             />
-            <Bar dataKey="value" fill={secondaryColor} radius={[4, 4, 0, 0]} barSize={20} />
+            {machines.map((machine, index) => (
+              <Bar 
+                key={machine}
+                dataKey={`value_${machine}`} 
+                fill={getMachineColor(index)} 
+                radius={[4, 4, 0, 0]} 
+                barSize={isMultiMachine ? 10 : 20} 
+                name={machine}
+              />
+            ))}
           </BarChart>
         );
       case 'area':
         return (
           <AreaChart data={chartData} margin={{ top: 10, right: 30, left: 10, bottom: 5 }}>
-            <defs>
-              <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor={primaryColor} stopOpacity={0.3}/>
-                <stop offset="95%" stopColor={primaryColor} stopOpacity={0}/>
-              </linearGradient>
+             <defs>
+              {machines.map((machine, index) => (
+                <linearGradient key={machine} id={`colorValue_${machine}`} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor={getMachineColor(index)} stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor={getMachineColor(index)} stopOpacity={0}/>
+                </linearGradient>
+              ))}
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
-            <XAxis dataKey="time" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
+            <XAxis dataKey="formattedTime" tick={{ fontSize: 11, fill: '#666' }} tickLine={false} axisLine={false} />
             <YAxis 
               tick={{ fontSize: 11, fill: '#666' }} 
               tickLine={false} 
@@ -142,12 +209,26 @@ export const ChartWidget: React.FC<WidgetProps & { type: 'line' | 'bar' | 'area'
               label={{ value: unit, angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fill: '#666', fontSize: 12 } }}
             />
             <RechartsTooltip 
-              contentStyle={{ backgroundColor: 'rgba(205, 223, 197, 0.95)', borderRadius: 8, border: '1px solid #eee', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-              itemStyle={{ color: primaryColor, fontWeight: 'bold' }}
+              contentStyle={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', borderRadius: 8, border: '1px solid #eee', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               labelStyle={{ color: '#666', marginBottom: 4 }}
-              formatter={(value: number) => [`${value.toFixed(2)} ${unit}`, t('table.value')]}
+              formatter={(value: number, name: string) => {
+                 const machineName = name.replace('value_', '');
+                 const label = machineName === 'default' ? t('table.value') : machineName;
+                 return [`${value.toFixed(2)} ${unit}`, label];
+              }}
             />
-            <Area type="monotone" dataKey="value" stroke={primaryColor} strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
+             {machines.map((machine, index) => (
+              <Area 
+                key={machine}
+                type="monotone" 
+                dataKey={`value_${machine}`} 
+                stroke={getMachineColor(index)} 
+                strokeWidth={2} 
+                fillOpacity={1} 
+                fill={`url(#colorValue_${machine})`} 
+                name={machine}
+              />
+            ))}
           </AreaChart>
         );
       default:
@@ -179,7 +260,12 @@ export const TableWidget: React.FC<WidgetProps> = ({ data = [] }) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [order, setOrder] = useState<Order>('desc');
-  const [orderBy, setOrderBy] = useState<keyof Telemetry | 'status'>('timestamp');
+  const [orderBy, setOrderBy] = useState<keyof Telemetry | 'status' | 'machineName'>('timestamp');
+  
+  const hasMultipleMachines = useMemo(() => {
+    const machines = new Set(data.map(d => d.machineName));
+    return machines.size > 1;
+  }, [data]);
   
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -190,7 +276,7 @@ export const TableWidget: React.FC<WidgetProps> = ({ data = [] }) => {
     }
   };
 
-  const handleRequestSort = (property: keyof Telemetry | 'status') => {
+  const handleRequestSort = (property: keyof Telemetry | 'status' | 'machineName') => {
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
@@ -198,13 +284,19 @@ export const TableWidget: React.FC<WidgetProps> = ({ data = [] }) => {
 
   const sortedData = useMemo(() => {
     return [...data].sort((a, b) => {
-      let aValue: any = a[orderBy as keyof Telemetry];
-      let bValue: any = b[orderBy as keyof Telemetry];
-
+      let aValue: string | number | undefined = a[orderBy as keyof Telemetry];
+      let bValue: string | number | undefined = b[orderBy as keyof Telemetry];
+      
       if (orderBy === 'status') {
         aValue = getSensorStatus(a.sensor, typeof a.value === 'number' ? a.value : 0);
         bValue = getSensorStatus(b.sensor, typeof b.value === 'number' ? b.value : 0);
+      } else if (orderBy === 'machineName') {
+         aValue = a.machineName || '';
+         bValue = b.machineName || '';
       }
+
+      if (aValue === undefined) aValue = '';
+      if (bValue === undefined) bValue = '';
 
       if (bValue < aValue) {
         return order === 'asc' ? 1 : -1;
@@ -239,6 +331,26 @@ export const TableWidget: React.FC<WidgetProps> = ({ data = [] }) => {
                 {t('table.history.date')}
               </TableSortLabel>
             </TableCell>
+            {hasMultipleMachines && (
+              <TableCell 
+                sortDirection={orderBy === 'machineName' ? order : false}
+                sx={{ bgcolor: theme.palette.primary.main, color: theme.palette.primary.contrastText, fontWeight: 'bold' }}
+              >
+                 <TableSortLabel
+                  active={orderBy === 'machineName'}
+                  direction={orderBy === 'machineName' ? order : 'asc'}
+                  onClick={() => handleRequestSort('machineName')}
+                  sx={{ 
+                    '&.MuiTableSortLabel-root': { color: 'inherit' },
+                  '&.MuiTableSortLabel-root:hover': { color: 'inherit' },
+                    '&.Mui-active': { color: 'inherit' },
+                    '& .MuiTableSortLabel-icon': { color: 'inherit !important' }
+                  }}
+                >
+                  {t('analysis.machine')}
+                </TableSortLabel>
+              </TableCell>
+            )}
             <TableCell 
               sortDirection={orderBy === 'value' ? order : false}
               sx={{ bgcolor: theme.palette.primary.main, color: theme.palette.primary.contrastText, fontWeight: 'bold' }}
@@ -287,6 +399,11 @@ export const TableWidget: React.FC<WidgetProps> = ({ data = [] }) => {
                 sx={{ '&:nth-of-type(even)': { bgcolor: theme.palette.action.hover } }}
               >
                 <TableCell>{new Date(row.timestamp).toLocaleString()}</TableCell>
+                {hasMultipleMachines && (
+                  <TableCell>
+                    <Chip label={row.machineName} size="small" variant="outlined" />
+                  </TableCell>
+                )}
                 <TableCell>
                   {typeof row.value === 'number' ? row.value.toFixed(2) : row.value} {row.unit}
                 </TableCell>

@@ -58,6 +58,19 @@
     },
     "showingAllData": "Mostrando todo o histórico",
     "showingDataFrom": "Mostrando dados desde {{date}}",
+    "modes": {
+      "individual": "Análise Individual",
+      "comparative": "Análise Comparativa"
+    },
+    "selectSinglePrompt": "Selecione uma máquina para visualizar sua análise de desempenho.",
+    "selectMultiPrompt": "Selecione pelo menos duas máquinas para comparar o desempenho.",
+    "startBySelectingLocation": "Comece selecionando uma localização no filtro à esquerda.",
+    "selector": {
+      "standard": "Padrão",
+      "comparison": "Comparação",
+      "standardDesc": "Widgets para analisar tendências de uma única máquina.",
+      "comparisonDesc": "Widgets para comparar desempenho entre múltiplas máquinas."
+    },
     "widgets": {
       "kpi": "Indicadores de Desempenho (KPI)",
       "charts": "Gráficos",
@@ -72,7 +85,24 @@
       "telemetryLog": "Log de Telemetria",
       "tempTable": "Tabela de Temperatura",
       "vibTable": "Tabela de Vibração",
-      "energyTable": "Tabela de Energia"
-    }
+      "energyTable": "Tabela de Energia",
+      "machineMatrix": "Matriz Histórica",
+      "performanceRadar": "Radar de Desempenho",
+      "deltaAnalysis": "Análise Delta",
+      "radarComparison": "Comparação Radar",
+      "matrixView": "Visão Matriz",
+      "kpis": "KPIs",
+      "groupedComparison": "Comparação Agrupada",
+      "bubbleAnalysis": "Análise de Bolhas",
+      "heatmapView": "Visão de Mapa de Calor"
+    },
+    "tabs": {
+      "byLocation": "Por Fábrica",
+      "byType": "Por Tipo de Máquina"
+    },
+    "metric": "Métrica",
+    "noData": "Sem dados para exibir",
+    "maxDiff": "Maior Diferença",
+    "timeFilterInfo": "O filtro de tempo acima se aplica a todos os widgets nesta página."
   }
 }

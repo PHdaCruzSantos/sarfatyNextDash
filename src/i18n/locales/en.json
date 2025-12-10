@@ -58,10 +58,23 @@
     },
     "showingAllData": "Showing all history",
     "showingDataFrom": "Showing data since {{date}}",
+    "modes": {
+      "individual": "Individual Analysis",
+      "comparative": "Comparative Analysis"
+    },
+    "selectSinglePrompt": "Select a machine to view its performance analysis.",
+    "selectMultiPrompt": "Select at least two machines to compare their performance.",
+    "startBySelectingLocation": "Start by selecting a location from the filter on the left.",
+    "selector": {
+      "standard": "Standard",
+      "comparison": "Comparison",
+      "standardDesc": "Widgets for analyzing a single machine's performance trends.",
+      "comparisonDesc": "Widgets for comparing performance across multiple machines."
+    },
     "widgets": {
       "kpi": "Key Performance Indicators (KPI)",
       "charts": "Charts",
-      "tables": "Data Tables",
+      "tables": "Tables",
       "temperature": "Temperature",
       "vibration": "Vibration",
       "energy": "Energy",
@@ -72,7 +85,19 @@
       "telemetryLog": "Telemetry Log",
       "tempTable": "Temperature Table",
       "vibTable": "Vibration Table",
-      "energyTable": "Energy Table"
+      "energyTable": "Energy Table",
+      "machineMatrix": "History Matrix",
+      "performanceRadar": "Performance Radar",
+      "deltaAnalysis": "Delta Analysis",
+      "radarComparison": "Radar Comparison",
+      "matrixView": "Matrix View",
+      "heatmapView": "Heatmap Status",
+      "groupedComparison": "Compar. Bar Chart",
+      "bubbleAnalysis": "Bubble Analysis"
+    },
+    "tabs": {
+      "byLocation": "By Location",
+      "byType": "By Machine Type"
     }
   }
 }

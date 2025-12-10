@@ -15,6 +15,7 @@ export interface Telemetry {
   sensor: string;
   value: number;
   unit: string;
+  machineName?: string;
 }
 
 export interface IotData {
