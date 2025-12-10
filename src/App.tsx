@@ -1,83 +1,89 @@
 
-import { Box, Button, Container, Typography, Paper } from '@mui/material';
-import { useThemeContext } from './theme/ThemeContext';
+import { 
+  AppBar, 
+  Toolbar, 
+  Typography, 
+  IconButton, 
+  Box, 
+  Button,
+  Container
+} from '@mui/material';
+import { ThemeContextProvider, useThemeContext } from './theme/ThemeContext';
 import Brightness4Icon from '@mui/icons-material/Brightness4';
 import Brightness7Icon from '@mui/icons-material/Brightness7';
 import TranslateIcon from '@mui/icons-material/Translate';
 import { Dashboard } from './components/Dashboard';
+import { AnalysisPage } from './components/AnalysisPage';
 import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 
-function App() {
-  const { mode, toggleTheme } = useThemeContext();
-  const { t, i18n } = useTranslation();
+const HeaderContent = () => {
+  const { toggleTheme, mode } = useThemeContext();
+  const { i18n } = useTranslation();
+  const location = useLocation();
 
   const toggleLanguage = () => {
-    const newLang = i18n.language === 'pt' ? 'en' : 'pt';
+    const newLang = i18n.language === 'en' ? 'pt' : 'en';
     i18n.changeLanguage(newLang);
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        display: 'flex',
-        flexDirection: 'column',
-        bgcolor: 'background.default',
-        color: 'text.primary',
-        transition: 'background-color 0.3s, color 0.3s',
-      }}
-    >
-      {/* Header */}
-      <Paper 
-        elevation={0} 
-        sx={{ 
-          p: 2, 
-          borderRadius: 0, 
-          bgcolor: 'background.paper',
-          borderBottom: 1, 
-          borderColor: 'divider' 
-        }}
-      >
-        <Container maxWidth="lg" sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Typography variant="h5" component="div" sx={{ fontWeight: 'bold', color: 'secondary.main' }}>
-            {t('app.title')}
+    <AppBar position="static" color="default" elevation={1} sx={{ bgcolor: 'background.paper' }}>
+      <Container maxWidth="xl">
+        <Toolbar disableGutters>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 'bold', color: 'secondary.main' }}>
+            NexDash
           </Typography>
-          <Box sx={{ display: 'flex', gap: 1 }}>
-            <Button
-              onClick={toggleLanguage}
-              color="inherit"
-              startIcon={<TranslateIcon />}
-              sx={{ color: 'text.primary' }}
+          
+          <Box sx={{ display: 'flex', gap: 2, mr: 2 }}>
+            <Button 
+              component={Link} 
+              to="/" 
+              color={location.pathname === '/' ? 'primary' : 'inherit'}
             >
-              {i18n.language === 'pt' ? 'EN' : 'PT'}
+              Dashboard
             </Button>
             <Button 
-              onClick={toggleTheme} 
-              color="inherit" 
-              startIcon={mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
-              sx={{ color: 'text.primary' }}
+              component={Link} 
+              to="/analysis" 
+              color={location.pathname.startsWith('/analysis') ? 'primary' : 'inherit'}
             >
-              {mode === 'dark' ? t('app.lightMode') : t('app.darkMode')}
+              Analysis
             </Button>
           </Box>
-        </Container>
-      </Paper>
 
-      {/* Main Content */}
-      <Box sx={{ flexGrow: 1 }}>
-        <Dashboard />
-      </Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <IconButton onClick={toggleLanguage} color="inherit" size="small">
+              <TranslateIcon fontSize="small" />
+              <Typography variant="caption" sx={{ ml: 0.5, fontWeight: 'bold' }}>
+                {i18n.language.toUpperCase()}
+              </Typography>
+            </IconButton>
+            <IconButton sx={{ ml: 1 }} onClick={toggleTheme} color="inherit">
+              {mode === 'dark' ? <Brightness7Icon /> : <Brightness4Icon />}
+            </IconButton>
+          </Box>
+        </Toolbar>
+      </Container>
+    </AppBar>
+  );
+};
 
-      {/* Footer */}
-      <Box sx={{ py: 3, px: 2, mt: 'auto', bgcolor: 'primary.dark', color: 'white' }}>
-        <Container maxWidth="lg">
-          <Typography variant="body2" align="center">
-            {t('app.footer', { year: new Date().getFullYear() })}
-          </Typography>
-        </Container>
-      </Box>
-    </Box>
+export default function App() {
+  return (
+    <ThemeContextProvider>
+      <BrowserRouter>
+        <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
+          <HeaderContent />
+          <Box component="main">
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/analysis" element={<AnalysisPage />} />
+              <Route path="/analysis/:machineId" element={<AnalysisPage />} />
+            </Routes>
+          </Box>
+        </Box>
+      </BrowserRouter>
+    </ThemeContextProvider>
   );
 }
-
-export default App;

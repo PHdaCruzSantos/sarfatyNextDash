@@ -12,16 +12,15 @@ interface MachineMapProps {
   location: Location | undefined;
   locations: Location[];
   machines: Machine[];
-  onCloseLocation?: () => void; // Optional callback to clear selection from map
+  onCloseLocation?: () => void;
 }
 
-// Real coordinates for the locations
 const locationCoordinates: Record<string, { lat: number; lng: number }> = {
-  "Fábrica São Paulo": { lat: -23.5505, lng: -46.6333 },
-  "Fábrica Curitiba": { lat: -25.4284, lng: -49.2733 },
-  "Centro Logístico Rio": { lat: -22.9068, lng: -43.1729 },
-  "Plataforma Manaus": { lat: -3.1190, lng: -60.0217 },
-  "Data Center BH": { lat: -19.9167, lng: -43.9345 },
+  "Fábrica São Paulo":    { lat: -23.5505,  lng: -46.6333 },
+  "Fábrica Curitiba":     { lat: -25.4284,  lng: -49.2733 },
+  "Centro Logístico Rio": { lat: -22.9068,  lng: -43.1729 },
+  "Plataforma Manaus":    { lat: -3.1190,   lng: -60.0217 },
+  "Data Center BH":       { lat: -19.9167,  lng: -43.9345 },
 };
 
 export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, machines }) => {

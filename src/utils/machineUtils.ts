@@ -12,22 +12,19 @@ export interface EnrichedMachine extends Machine {
 
 export const enrichMachineData = (machines: Machine[], telemetry: Telemetry[]): EnrichedMachine[] => {
   return machines.map(machine => {
-    // Derive type from name (e.g., "Compressor Alpha" -> "Compressor")
     const type = machine.name.split(' ')[0] || 'Unknown';
     
-    // Get telemetry for this machine
     const machineTelemetry = telemetry
       .filter(t => t.machineId === machine.id)
       .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
     const lastTelemetry = machineTelemetry[0];
 
-    // Determine status based on thresholds
     let status: MachineStatus = 'operating';
     let statusReason: string | undefined;
 
     if (!lastTelemetry) {
-      status = 'stopped'; // Assume stopped if no data
+      status = 'stopped';
       statusReason = 'No telemetry data';
     } else {
       const { sensor, value, unit } = lastTelemetry;
@@ -70,4 +67,21 @@ export const enrichMachineData = (machines: Machine[], telemetry: Telemetry[]): 
       telemetryHistory: machineTelemetry
     };
   });
+};
+
+export type SensorStatus = 'normal' | 'warning' | 'critical' | 'info';
+
+export const getSensorStatus = (sensor: string, value: number): SensorStatus => {
+  if (sensor === 'temperature') {
+    if (value > 100) return 'critical';
+    if (value > 80) return 'warning';
+  } else if (sensor === 'vibration') {
+    if (value > 5) return 'critical';
+    if (value > 3) return 'warning';
+  } else if (sensor === 'humidity') {
+    if (value > 80) return 'warning';
+  } else if (sensor === 'energy') {
+    if (value < 1) return 'info';
+  }
+  return 'normal';
 };

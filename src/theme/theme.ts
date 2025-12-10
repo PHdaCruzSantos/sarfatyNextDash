@@ -12,12 +12,12 @@ const colors = {
     dark: '#B39020',
   },
   background: {
-    light: '#95b46cce', 
+    light: '#bed3a2dc', 
     dark: '#1c2214ff', 
   },
   paper: {
-    light: '#e4fce6ff',
-    dark: '#0a240cff',
+    light: '#d2e7d4ff',
+    dark: '#062909ff',
   }
 };
 

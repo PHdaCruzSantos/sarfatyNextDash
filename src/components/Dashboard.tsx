@@ -9,7 +9,6 @@ import { useTranslation } from 'react-i18next';
 import { enrichMachineData } from '../utils/machineUtils';
 
 const iotData = iotDataRaw as IotData;
-// Enrich data once (or memoize if needed, but here it's static)
 const enrichedMachines = enrichMachineData(iotData.machines, iotData.telemetry);
 
 export const Dashboard: React.FC = () => {
@@ -22,7 +21,6 @@ export const Dashboard: React.FC = () => {
 
   const selectedLocation = iotData.locations.find(loc => loc.id === selectedLocationId);
 
-  // Filter machines based on selected location
   const filteredMachines = selectedLocationId 
     ? enrichedMachines.filter(m => m.locationId === selectedLocationId)
     : enrichedMachines;
@@ -39,7 +37,6 @@ export const Dashboard: React.FC = () => {
       </Box>
 
       <Grid container spacing={3}>
-        {/* Left Column: Filter, Status, and Table */}
         <Grid size={{ xs: 12, md: 4 }}>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             <LocationFilter 
@@ -48,7 +45,7 @@ export const Dashboard: React.FC = () => {
               onLocationChange={handleLocationChange}
             />
             
-            <Box sx={{ p: 2, bgcolor: 'background.default', borderRadius: 2, border: 1, borderColor: 'divider' }}>
+            <Box sx={{ p: 2, bgcolor: 'background.paper', borderRadius: 2, border: 1, borderColor: 'divider' }}>
               <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 'bold' }}>
                 {t('dashboard.systemStatus')}
               </Typography>
@@ -64,7 +61,6 @@ export const Dashboard: React.FC = () => {
           </Box>
         </Grid>
         
-        {/* Right Column: Map */}
         <Grid size={{ xs: 12, md: 8 }}>
           <MachineMap 
             location={selectedLocation}

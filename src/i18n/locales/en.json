@@ -25,10 +25,12 @@
     "type": "Type",
     "status": "Status",
     "lastReading": "Last Reading",
-    "history": "History",
-    "date": "Date",
-    "value": "Value",
-    "unit": "Unit",
+    "history": {
+      "date": "Date",
+      "value": "Value",
+      "unit": "Unit",
+      "status": "Status"
+    },
     "noMachines": "No machines found",
     "noTelemetry": "No telemetry data available"
   },
@@ -36,6 +38,41 @@
     "operating": "Operating",
     "stopped": "Stopped",
     "maintenance": "Maintenance",
-    "error": "Error"
+    "error": "Error",
+    "normal": "Normal",
+    "warning": "Warning",
+    "critical": "Critical",
+    "info": "Info"
+  },
+  "analysis": {
+    "title": "Analysis Board",
+    "subtitle": "Interactive Analysis & Custom Reports",
+    "addWidget": "Add Widget",
+    "selectMachinePrompt": "Please select a location and a machine to start analysis.",
+    "machine": "Machine",
+    "timeRange": {
+      "24h": "24h",
+      "7d": "7d",
+      "30d": "30d",
+      "all": "All"
+    },
+    "showingAllData": "Showing all history",
+    "showingDataFrom": "Showing data since {{date}}",
+    "widgets": {
+      "kpi": "Key Performance Indicators (KPI)",
+      "charts": "Charts",
+      "tables": "Data Tables",
+      "temperature": "Temperature",
+      "vibration": "Vibration",
+      "energy": "Energy",
+      "humidity": "Humidity",
+      "tempTrend": "Temperature Trend",
+      "vibAnalysis": "Vibration Analysis",
+      "energyProfile": "Energy Profile",
+      "telemetryLog": "Telemetry Log",
+      "tempTable": "Temperature Table",
+      "vibTable": "Vibration Table",
+      "energyTable": "Energy Table"
+    }
   }
 }

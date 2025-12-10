@@ -25,10 +25,12 @@
     "type": "Tipo",
     "status": "Status",
     "lastReading": "Última Leitura",
-    "history": "Histórico",
-    "date": "Data",
-    "value": "Valor",
-    "unit": "Unidade",
+    "history": {
+      "date": "Data",
+      "value": "Valor",
+      "unit": "Unidade",
+      "status": "Status"
+    },
     "noMachines": "Nenhuma máquina encontrada",
     "noTelemetry": "Nenhum dado de telemetria disponível"
   },
@@ -36,6 +38,41 @@
     "operating": "Operando",
     "stopped": "Parado",
     "maintenance": "Manutenção",
-    "error": "Erro"
+    "error": "Erro",
+    "normal": "Normal",
+    "warning": "Alerta",
+    "critical": "Crítico",
+    "info": "Info"
+  },
+  "analysis": {
+    "title": "Painel de Análise",
+    "subtitle": "Análise Interativa e Relatórios Personalizados",
+    "addWidget": "Adicionar Widget",
+    "selectMachinePrompt": "Por favor, selecione uma localização e uma máquina para iniciar a análise.",
+    "machine": "Máquina",
+    "timeRange": {
+      "24h": "24h",
+      "7d": "7d",
+      "30d": "30d",
+      "all": "Tudo"
+    },
+    "showingAllData": "Mostrando todo o histórico",
+    "showingDataFrom": "Mostrando dados desde {{date}}",
+    "widgets": {
+      "kpi": "Indicadores de Desempenho (KPI)",
+      "charts": "Gráficos",
+      "tables": "Tabelas de Dados",
+      "temperature": "Temperatura",
+      "vibration": "Vibração",
+      "energy": "Energia",
+      "humidity": "Umidade",
+      "tempTrend": "Tendência de Temperatura",
+      "vibAnalysis": "Análise de Vibração",
+      "energyProfile": "Perfil de Energia",
+      "telemetryLog": "Log de Telemetria",
+      "tempTable": "Tabela de Temperatura",
+      "vibTable": "Tabela de Vibração",
+      "energyTable": "Tabela de Energia"
+    }
   }
 }
