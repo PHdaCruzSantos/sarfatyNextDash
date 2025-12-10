@@ -25,12 +25,15 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import FileDownloadIcon from '@mui/icons-material/FileDownload';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import { InputAdornment } from '@mui/material';
+import { generateCsvContent, downloadCsv } from '../utils/exportUtils';
+import { generatePdfReport } from '../utils/reportUtils';
 
 const ResponsiveGridLayout = WidthProvider(Responsive);
 const iotData = iotDataRaw as IotData;
 
-// Shift data to be current
 const shiftDataToNow = (telemetry: typeof iotData.telemetry) => {
   if (telemetry.length === 0) return telemetry;
   
@@ -199,6 +202,41 @@ export const AnalysisPage: React.FC = () => {
   };
 
   const filteredHistory = getFilteredHistory();
+
+  const handleExport = () => {
+    const activeSensors = new Set<string>();
+    widgets.forEach(w => {
+      const type = w.type.toLowerCase();
+      const title = w.title.toLowerCase();
+      
+      if (title.includes('temp') || type.includes('temp')) activeSensors.add('temperature');
+      if (title.includes('vib') || type.includes('vib')) activeSensors.add('vibration');
+      if (title.includes('energy') || type.includes('energy')) activeSensors.add('energy');
+      if (title.includes('humidity') || type.includes('humidity')) activeSensors.add('humidity');
+      
+      if (['table-matrix', 'chart-radar', 'chart-bar-comparison', 'chart-bubble', 'kpi-delta'].includes(w.type)) {
+         activeSensors.add('temperature');
+         activeSensors.add('vibration');
+         activeSensors.add('energy');
+      }
+    });
+
+    if (widgets.some(w => w.type === 'table-history')) {
+        activeSensors.add('temperature');
+        activeSensors.add('vibration');
+        activeSensors.add('energy');
+        activeSensors.add('humidity');
+    }
+
+    const exportData = filteredHistory.filter(d => activeSensors.has(d.sensor));
+    const csvContent = generateCsvContent(exportData, selectedMachines);
+    const filename = `analysis_export_${new Date().toISOString().split('T')[0]}.csv`;
+    downloadCsv(csvContent, filename);
+  };
+
+  const handlePdfExport = async () => {
+    await generatePdfReport('Dash Analysis Report', layout, selectedMachines);
+  };
 
   const getStatus = (sensorType: string, val: string | number) => {
     if (val === 'N/A') return 'normal';
@@ -426,7 +464,27 @@ export const AnalysisPage: React.FC = () => {
           </FormControl>
         </Box>
 
-        <Box>
+        <Box sx={{ display: 'flex', gap: 1 }}>
+            <Button
+              variant="outlined"
+              startIcon={<FileDownloadIcon />}
+              onClick={handleExport}
+              disabled={selectedMachines.length === 0}
+              size="large"
+              sx={{ borderRadius: 2, px: 2, height: 46 }}
+            >
+              CSV
+            </Button>
+            <Button
+              variant="outlined"
+              startIcon={<PictureAsPdfIcon />}
+              onClick={handlePdfExport}
+              disabled={selectedMachines.length === 0}
+              size="large"
+              sx={{ borderRadius: 2, px: 2, height: 46 }}
+            >
+              PDF
+            </Button>
             <Button 
               variant="contained" 
               startIcon={<AddIcon />} 
@@ -453,7 +511,7 @@ export const AnalysisPage: React.FC = () => {
               draggableHandle=".MuiCardHeader-root"
             >
               {widgets.map((widget) => (
-                <div key={widget.i} data-grid={widget}>
+                <div key={widget.i} data-grid={widget} id={`widget-${widget.i}`}>
                   <WidgetCard 
                     title={t(`analysis.widgets.${widget.title}`)} 
                     onRemove={() => removeWidget(widget.i)}
