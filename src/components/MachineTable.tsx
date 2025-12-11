@@ -10,7 +10,6 @@ import {
   Chip,
   TableSortLabel,
   Typography,
-  Tooltip,
   Box
 } from '@mui/material';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
@@ -76,7 +75,7 @@ export const MachineTable: React.FC<MachineTableProps> = ({ machines }) => {
         bgcolor: 'background.paper'
       }}
     >
-      <TableContainer sx={{ maxHeight: 440 }}>
+      <TableContainer sx={{ maxHeight: 440, overflowX: 'auto' }}>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
             <TableRow>

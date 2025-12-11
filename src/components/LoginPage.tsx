@@ -46,7 +46,7 @@ export const LoginPage: React.FC = () => {
       }}
     >
       <Container component="main" maxWidth="xs">
-        <Paper elevation={3} sx={{ p: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', backdropFilter: 'blur(10px)', backgroundColor: 'background.defalut' }}>
+        <Paper elevation={3} sx={{ p: { xs: 2, sm: 4 }, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', backdropFilter: 'blur(10px)', backgroundColor: 'background.defalut' }}>
         <Typography component="h1" variant="h5" color="primary" fontWeight="bold" gutterBottom>
           {t('auth.signInTitle')}
         </Typography>

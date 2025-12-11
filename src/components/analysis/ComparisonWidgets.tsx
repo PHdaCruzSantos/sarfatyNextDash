@@ -28,8 +28,7 @@ import {
   CartesianGrid,
   ScatterChart,
   Scatter,
-  ZAxis,
-  Cell
+  ZAxis
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import type { Telemetry, Machine } from '../../types';
@@ -198,7 +197,7 @@ export const MultiMetricBubbleChart: React.FC<ComparisonWidgetProps> = ({ machin
         <ZAxis type="number" dataKey="z" range={[60, 400]} name="Energy" unit="kWh" />
         <Tooltip cursor={{ strokeDasharray: '3 3' }} />
         <Legend />
-        {data.map((entry, index) => (
+        {data.map((entry) => (
            <Scatter key={entry.name} name={entry.name} data={entry.data} fill={entry.color} />
         ))}
       </ScatterChart>

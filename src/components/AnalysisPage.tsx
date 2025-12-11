@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Container, Grid, Box, Typography, Button, MenuItem, Select, FormControl, InputLabel, Tabs, Tab, Chip, OutlinedInput, Paper, IconButton, Divider } from '@mui/material';
+import { Container, Box, Typography, Button, MenuItem, Select, FormControl, Tabs, Tab, Chip, Paper, Divider } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import { WidthProvider, Responsive } from 'react-grid-layout';
 import type { Layout } from 'react-grid-layout';
@@ -20,7 +20,6 @@ import iotDataRaw from '../db/iot_data.json';
 import type { IotData } from '../types';
 import { enrichMachineData, getSensorStatus } from '../utils/machineUtils';
 import AddIcon from '@mui/icons-material/Add';
-import SettingsIcon from '@mui/icons-material/Settings';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import CompareArrowsIcon from '@mui/icons-material/CompareArrows';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
@@ -343,21 +342,23 @@ export const AnalysisPage: React.FC = () => {
 
   return (
     <Container maxWidth="xl" sx={{ mt: 4, mb: 4, height: 'calc(100vh - 100px)', display: 'flex', flexDirection: 'column' }}>
-       <Paper sx={{ p: 2, mb: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-around', borderRadius: 2, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+       <Paper sx={{ p: 2, mb: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-around', borderRadius: 2, boxShadow: '0 4px 12px rgba(0,0,0,0.05)', flexDirection: { xs: 'column', md: 'row' }, gap: { xs: 2, md: 0 } }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, width: { xs: '100%', md: 'auto' }, justifyContent: { xs: 'center', md: 'flex-start' } }}>
              <Typography variant="h5" fontWeight="bold" color="primary.main">{t('analysis.title')}</Typography>
               <Divider orientation="vertical" flexItem variant="middle" />
               <Tabs 
                 value={analysisMode} 
                 onChange={handleModeChange} 
                 aria-label="analysis mode tabs"
+                variant="scrollable"
+                scrollButtons="auto"
                 sx={{ '& .MuiTab-root': { fontWeight: 'bold' } }}
               >
                 <Tab icon={<DashboardIcon />} iconPosition="start" label={t('analysis.modes.individual')} value="single" />
                 <Tab icon={<CompareArrowsIcon />} iconPosition="start" label={t('analysis.modes.comparative')} value="multi" />
               </Tabs>
           </Box>
-             <Box sx={{ display: 'flex', justifyContent: 'flex-end', flexDirection: 'column', gap: '2px' }}>
+             <Box sx={{ display: 'flex', justifyContent: 'flex-end', flexDirection: 'column', gap: '2px', width: { xs: '100%', md: 'auto' }, alignItems: { xs: 'center', md: 'flex-end' } }}>
              <TimeRangeFilter value={timeRange} onChange={setTimeRange} />
              {(selectedMachines.length > 0 || timeRange !== 'all') && (
                <Typography variant="caption" color="text.secondary" sx={{ fontStyle: 'italic', display: 'flex', alignItems: 'center' }}>
@@ -392,9 +393,21 @@ export const AnalysisPage: React.FC = () => {
         analysisMode={analysisMode}
       />
 
-      <Paper elevation={0} sx={{ mb: 4, p: 2, borderRadius: 2, bgcolor: 'background.paper', border: '1px solid', borderColor: 'divider', display: 'flex', gap: 2, alignItems: 'center', flexWrap: 'wrap' }}>
+      <Paper elevation={0} sx={{ 
+        mb: 4, 
+        p: 2, 
+        borderRadius: 2, 
+        bgcolor: 'background.paper', 
+        border: '1px solid', 
+        borderColor: 'divider', 
+        display: 'flex', 
+        gap: 2, 
+        alignItems: 'center', 
+        flexWrap: 'wrap',
+        flexDirection: { xs: 'column', md: 'row' } // Stack on mobile
+      }}>
         
-        <Box sx={{ flex: 1, minWidth: 250 }}>
+        <Box sx={{ flex: 1, minWidth: { xs: '100%', md: 250 }, width: { xs: '100%', md: 'auto' } }}>
           <LocationFilter 
             locations={iotData.locations}
             selectedLocationId={selectedLocationId}
@@ -404,7 +417,7 @@ export const AnalysisPage: React.FC = () => {
 
         <CompareArrowsIcon color="action" sx={{ opacity: 0.5, display: { xs: 'none', md: 'block' } }} />
 
-        <Box sx={{ flex: 1, minWidth: 250 }}>
+        <Box sx={{ flex: 1, minWidth: { xs: '100%', md: 250 }, width: { xs: '100%', md: 'auto' } }}>
           <FormControl fullWidth variant="outlined" size="small">
              <Select
                 id="machine-select"
@@ -464,14 +477,14 @@ export const AnalysisPage: React.FC = () => {
           </FormControl>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1 }}>
+        <Box sx={{ display: 'flex', gap: 1, width: { xs: '100%', md: 'auto' }, justifyContent: { xs: 'space-between', md: 'flex-start' } }}>
             <Button
               variant="outlined"
               startIcon={<FileDownloadIcon />}
               onClick={handleExport}
               disabled={selectedMachines.length === 0}
               size="large"
-              sx={{ borderRadius: 2, px: 2, height: 46 }}
+              sx={{ borderRadius: 2, px: 2, height: 46, flex: { xs: 1, md: 'none' } }}
             >
               {t('analysis.export.csv')}
             </Button>
@@ -481,7 +494,7 @@ export const AnalysisPage: React.FC = () => {
               onClick={handlePdfExport}
               disabled={selectedMachines.length === 0}
               size="large"
-              sx={{ borderRadius: 2, px: 2, height: 46 }}
+              sx={{ borderRadius: 2, px: 2, height: 46, flex: { xs: 1, md: 'none' } }}
             >
               {t('analysis.export.pdf')}
             </Button>
@@ -491,7 +504,7 @@ export const AnalysisPage: React.FC = () => {
               onClick={() => setIsSelectorOpen(true)}
               disabled={selectedMachineIds.length === 0 || (analysisMode === 'multi' && selectedMachineIds.length < 2)}
               size="large"
-              sx={{ borderRadius: 2, px: 3, height: 46 }}
+              sx={{ borderRadius: 2, px: 3, height: 46, flex: { xs: 1, md: 'none' } }}
             >
               {t('analysis.addWidget')}
             </Button>
@@ -509,6 +522,7 @@ export const AnalysisPage: React.FC = () => {
               rowHeight={100}
               onLayoutChange={(layout) => handleDragStop(layout)}
               draggableHandle=".MuiCardHeader-root"
+              // Add margin/padding adjustments if needed for mobile
             >
               {widgets.map((widget) => (
                 <div key={widget.i} data-grid={widget} id={`widget-${widget.i}`}>
