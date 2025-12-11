@@ -1,73 +1,112 @@
-# React + TypeScript + Vite
+# NexDash - Sarfaty Frontend Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bem-vindo ao **NexDash**! Este projeto é uma solução completa de Dashboard para monitoramento e análise de máquinas industriais, desenvolvido como parte do desafio técnico para a vaga de Frontend Developer.
 
-Currently, two official plugins are available:
+## 🚀 Tecnologias Utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+O projeto foi construído com uma stack moderna focada em performance e manutenibilidade:
 
-## React Compiler
+- **Core**: [React](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Linguagem**: [TypeScript](https://www.typescriptlang.org/)
+- **Estilização**:
+  - [Material UI (MUI)](https://mui.com/) para componentes base
+  - [Tailwind CSS](https://tailwindcss.com/) para utilitários de layout e estilo
+- **Estado Global**: [Redux Toolkit](https://redux-toolkit.js.org/)
+- **Mapas**: [MapLibre GL JS](https://maplibre.org/)
+- **Internacionalização**: [i18next](https://www.i18next.com/)
+- **Gráficos**: [Recharts](https://recharts.org/)
+- **Exportação**: [jsPDF](https://github.com/parallax/jsPDF) & [html2canvas](https://html2canvas.hertzen.com/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Como Executar o Projeto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Siga os passos abaixo para rodar a aplicação em seu ambiente local:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Pré-requisitos
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Certifique-se de ter o [Node.js](https://nodejs.org/) instalado (versão 18+ recomendada).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Instalação
+
+Clone o repositório (se aplicável) e instale as dependências:
+
+```bash
+# Instalar dependências
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Rodando em Desenvolvimento
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Para iniciar o servidor de desenvolvimento:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+O projeto estará acessível em `http://localhost:5173`.
+
+### 4. Build de Produção
+
+Para gerar a versão otimizada para produção:
+
+```bash
+npm run build
+```
+
+---
+
+## 📦 Funcionalidades Principais
+
+### 1. 📊 Dashboard Principais
+
+Visão geral com Key Performance Indicators (KPIs) e lista de máquinas.
+
+- **KPIs Dinâmicos**: Temperatura Média, Energia Total, OEE Global, etc.
+- **Filtros**: Por localização e período.
+- **Layout Responsivo**: Otimizado para desktop e mobile.
+
+### 2. 🔍 Análise Detalhada
+
+Página dedicada para análise aprofundada de equipamentos.
+
+- **Gráficos Interativos**: Evolução de temperatura, vibração e consumo.
+- **Comparativo**: Compare métricas entre diferentes máquinas da memsa fábricas.
+- **Mapa**: Visualização geoespacial das máquinas (MapLibre).
+
+### 3. ⚙️ Funcionalidades Extras
+
+- **Autenticação Simulada**: Fluxo de Login/Logout com proteção de rotas.
+- **Internacionalização (i18n)**: Suporte a múltiplos idiomas (PT-BR / EN).
+- **Dark Mode**: Tema claro e escuro totalmente integrados.
+- **Exportação**: Exportação de relatórios em CSV e PDF.
+
+---
+
+## 📂 Estrutura do Projeto
+
+```
+src/
+├── assets/         # Imagens e ícones
+├── components/     # Componentes reutilizáveis (Gráficos, Tabelas, Cards)
+├── context/        # Contextos React (Tema, etc.)
+├── db/             # Dados mockados e simulação de banco de dados
+├── hooks/          # Hooks customizados
+├── i18n/           # Configuração de tradução
+├── store/          # Redux Store e Slices
+├── theme/          # Configuração do tema MUI
+├── types/          # Definições de tipos TypeScript
+└── App.tsx         # Componente raiz e rotas
+```
+
+---
+
+## 📸 Screenshots
+
+### Dashboard Principal
+
+![alt text](image.png)
+
+---
+
+Desenvolvido por **Pedro Henrique da Cruz Santos**
