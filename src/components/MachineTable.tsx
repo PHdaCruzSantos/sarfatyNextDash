@@ -10,11 +10,13 @@ import {
   Chip,
   TableSortLabel,
   Typography,
-  Tooltip
+  Tooltip,
+  Box
 } from '@mui/material';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import SubdirectoryArrowRightIcon from '@mui/icons-material/SubdirectoryArrowRight';
 import { useTranslation } from 'react-i18next';
 import type { EnrichedMachine } from '../utils/machineUtils';
 import { useNavigate } from 'react-router-dom';
@@ -119,33 +121,52 @@ export const MachineTable: React.FC<MachineTableProps> = ({ machines }) => {
           <TableBody>
             {sortedMachines.length > 0 ? (
               sortedMachines.map((machine) => (
-                <TableRow 
-                  hover 
-                  role="checkbox" 
-                  tabIndex={-1} 
-                  key={machine.id}
-                  onClick={() => navigate(`/analysis/${machine.id}`)}
-                  sx={{ cursor: 'pointer' }}
-                >
-                  <TableCell>{machine.name}</TableCell>
-                  <TableCell>{machine.type}</TableCell>
-                  <TableCell>
-                    <Tooltip title={machine.statusReason || ''} arrow placement="top">
-                      <Chip 
-                        icon={
-                          machine.status === 'error' ? <ErrorOutlineIcon /> : 
-                          machine.status === 'maintenance' ? <WarningAmberIcon /> : 
-                          machine.status === 'stopped' ? <InfoOutlinedIcon /> : undefined
-                        }
-                        label={t(`status.${machine.status}`)} 
-                        color={getStatusColor(machine.status) as any} 
-                        size="small" 
-                        variant={machine.status === 'operating' ? 'outlined' : 'filled'}
-                        sx={{ fontWeight: 'medium' }}
-                      />
-                    </Tooltip>
-                  </TableCell>
-                </TableRow>
+                <React.Fragment key={machine.id}>
+                  <TableRow 
+                    hover 
+                    role="checkbox" 
+                    tabIndex={-1} 
+                    onClick={() => navigate(`/analysis/${machine.id}`)}
+                    sx={{ 
+                      cursor: 'pointer',
+                      '&.MuiTableRow-root': {
+                        borderBottom: machine.status !== 'operating' && machine.statusReason ? 'none' : undefined
+                      }
+                    }}
+                  >
+                    <TableCell>{machine.name}</TableCell>
+                    <TableCell>{machine.type}</TableCell>
+                    <TableCell>
+                      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                        <Chip 
+                          icon={
+                            machine.status === 'error' ? <ErrorOutlineIcon /> : 
+                            machine.status === 'maintenance' ? <WarningAmberIcon /> : 
+                            machine.status === 'stopped' ? <InfoOutlinedIcon /> : undefined
+                          }
+                          label={t(`status.${machine.status}`)} 
+                          color={getStatusColor(machine.status) as any} 
+                          size="small" 
+                          variant={machine.status === 'operating' ? 'outlined' : 'filled'}
+                          sx={{ fontWeight: 'medium' }}
+                        />
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                  {machine.status !== 'operating' && machine.statusReason && (
+                    <TableRow sx={{ bgcolor: 'action.hover' }}>
+                      <TableCell colSpan={3} sx={{ py: 1, pl: 0 }}>
+                         <Box sx={{ display: 'flex', alignItems: 'center', ml: 4 }}>
+                            <SubdirectoryArrowRightIcon color="action" sx={{ mr: 1, fontSize: 20 }} />
+                            <Typography variant="body2" color="error.main" sx={{ display: 'flex', alignItems: 'center', fontWeight: 'bold' }}>
+                              <ErrorOutlineIcon fontSize="small" sx={{ mr: 1 }} />
+                              {machine.statusReason}
+                            </Typography>
+                         </Box>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </React.Fragment>
               ))
             ) : (
               <TableRow>

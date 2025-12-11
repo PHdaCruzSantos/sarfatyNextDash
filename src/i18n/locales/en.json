@@ -3,7 +3,9 @@
     "title": "Sarfaty NextDash",
     "lightMode": "Light Mode",
     "darkMode": "Dark Mode",
-    "footer": "© {{year}} Sarfaty NextDash. All rights reserved - PH da Cruz Santos."
+    "footer": "© {{year}} Sarfaty NextDash. All rights reserved - PH da Cruz Santos.",
+    "toggleLanguage": "Switch Language",
+    "toggleTheme": "Toggle Theme"
   },
   "dashboard": {
     "title": "Operations Overview",
@@ -42,7 +44,16 @@
     "normal": "Normal",
     "warning": "Warning",
     "critical": "Critical",
-    "info": "Info"
+    "info": "Info",
+    "metric": "Metric",
+    "noData": "No data to display",
+    "maxDiff": "Max Difference",
+    "timeFilterInfo": "The time filter above applies to all widgets on this page.",
+    "start": "Start",
+    "export": {
+      "csv": "CSV",
+      "pdf": "PDF"
+    }
   },
   "analysis": {
     "title": "Analysis Board",
@@ -99,5 +110,20 @@
       "byLocation": "By Location",
       "byType": "By Machine Type"
     }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "analysis": "Analysis"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email Address",
+    "password": "Password",
+    "signIn": "Sign In",
+    "signInTitle": "NexDash Login",
+    "signInSubtitle": "Sign in to access your dashboard",
+    "demoText": "Demo: any email/password works",
+    "backToDashboard": "Back to Dashboard"
   }
 }

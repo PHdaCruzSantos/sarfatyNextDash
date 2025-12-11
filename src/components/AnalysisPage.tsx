@@ -371,7 +371,7 @@ export const AnalysisPage: React.FC = () => {
                             case '24h': cutoff.setHours(now.getHours() - 24); break;
                             case '7d': cutoff.setDate(now.getDate() - 7); break;
                             case '30d': cutoff.setDate(now.getDate() - 30); break;
-                            default: return 'Inicio';
+                            default: return t('analysis.start');
                           }
                           return cutoff.toLocaleString();
                         })() 
@@ -473,7 +473,7 @@ export const AnalysisPage: React.FC = () => {
               size="large"
               sx={{ borderRadius: 2, px: 2, height: 46 }}
             >
-              CSV
+              {t('analysis.export.csv')}
             </Button>
             <Button
               variant="outlined"
@@ -483,7 +483,7 @@ export const AnalysisPage: React.FC = () => {
               size="large"
               sx={{ borderRadius: 2, px: 2, height: 46 }}
             >
-              PDF
+              {t('analysis.export.pdf')}
             </Button>
             <Button 
               variant="contained" 

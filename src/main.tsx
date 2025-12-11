@@ -4,11 +4,15 @@ import './styles/index.css'
 import './i18n';
 import App from './App.tsx'
 import { ThemeContextProvider } from './theme/ThemeContext'
+import { Provider } from 'react-redux';
+import { store } from './store/store';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ThemeContextProvider>
-      <App />
-    </ThemeContextProvider>
+    <Provider store={store}>
+      <ThemeContextProvider>
+        <App />
+      </ThemeContextProvider>
+    </Provider>
   </StrictMode>,
 )

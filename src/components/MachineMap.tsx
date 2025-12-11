@@ -4,7 +4,7 @@ import LocationOnIcon from '@mui/icons-material/LocationOn';
 import PrecisionManufacturingIcon from '@mui/icons-material/PrecisionManufacturing';
 import type { Location, Machine } from '../types';
 import { useTranslation } from 'react-i18next';
-import Map, { Marker, Popup } from 'react-map-gl/maplibre';
+import Map, { Marker, Popup, Source, Layer } from 'react-map-gl/maplibre';
 import type { MapRef } from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -22,6 +22,8 @@ const locationCoordinates: Record<string, { lat: number; lng: number }> = {
   "Plataforma Manaus":    { lat: -3.1190,   lng: -60.0217 },
   "Data Center BH":       { lat: -19.9167,  lng: -43.9345 },
 };
+
+const BRAZIL_STATES_GEOJSON = "https://raw.githubusercontent.com/codeforamerica/click_that_hood/master/public/data/brazil-states.geojson";
 
 export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, machines }) => {
   const theme = useTheme();
@@ -85,6 +87,18 @@ export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, mac
         style={{width: '100%', height: '100%'}}
         mapStyle={mapStyle}
       >
+        <Source id="brazil-states" type="geojson" data={BRAZIL_STATES_GEOJSON}>
+          <Layer
+            id="brazil-states-borders"
+            type="line"
+            paint={{
+              'line-color': theme.palette.secondary.main,
+              'line-width': 2,
+              'line-opacity': 0.8
+            }}
+          />
+        </Source>
+
         {locations.map((loc) => {
           const coords = locationCoordinates[loc.name];
           const locMachineCount = machines.filter(m => m.locationId === loc.id).length;
@@ -102,17 +116,27 @@ export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, mac
                 setPopupInfo({ location: loc, count: locMachineCount });
               }}
             >
-              <LocationOnIcon 
-                sx={{ 
-                  fontSize: 32, 
-                  color: location?.id === loc.id ? 'primary.main' : 'secondary.main',
-                  cursor: 'pointer',
-                  filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.3))',
-                  transform: location?.id === loc.id ? 'scale(1.5)' : 'scale(1)',
-                  transition: 'all 0.3s ease',
-                  '&:hover': { transform: 'scale(1.5)' }
-                }} 
-              />
+              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                 <Box sx={{ bgcolor: 'background.paper', px: 1, py: 0.5, borderRadius: 1, mb: 0.5, boxShadow: 1, display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                   <Typography variant="caption" sx={{ fontWeight: 'bold', whiteSpace: 'nowrap' }}>
+                     {loc.name}
+                   </Typography>
+                   <Typography variant="caption" sx={{ bgcolor: 'secondary.main', color: 'common.white', px: 0.5, borderRadius: 0.5, fontSize: '0.7rem' }}>
+                     {locMachineCount}
+                   </Typography>
+                 </Box>
+                 <LocationOnIcon 
+                   sx={{ 
+                     fontSize: 32, 
+                     color: location?.id === loc.id ? 'primary.main' : 'secondary.main',
+                     cursor: 'pointer',
+                     filter: 'drop-shadow(0px 2px 4px rgba(0,0,0,0.3))',
+                     transform: location?.id === loc.id ? 'scale(1.5)' : 'scale(1)',
+                     transition: 'all 0.3s ease',
+                     '&:hover': { transform: 'scale(1.5)' }
+                   }} 
+                 />
+              </Box>
             </Marker>
           );
         })}
@@ -159,3 +183,4 @@ export const MachineMap: React.FC<MachineMapProps> = ({ location, locations, mac
     </Paper>
   );
 };
+

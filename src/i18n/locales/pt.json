@@ -3,7 +3,9 @@
     "title": "Sarfaty NextDash",
     "lightMode": "Modo Claro",
     "darkMode": "Modo Escuro",
-    "footer": "© {{year}} Sarfaty NextDash. Todos os direitos reservados - PH da Cruz Santos."
+    "footer": "© {{year}} Sarfaty NextDash. Todos os direitos reservados - PH da Cruz Santos.",
+    "toggleLanguage": "Alternar Idioma",
+    "toggleTheme": "Alternar Tema"
   },
   "dashboard": {
     "title": "Visão Geral das Operações",
@@ -103,6 +105,26 @@
     "metric": "Métrica",
     "noData": "Sem dados para exibir",
     "maxDiff": "Maior Diferença",
-    "timeFilterInfo": "O filtro de tempo acima se aplica a todos os widgets nesta página."
+    "timeFilterInfo": "O filtro de tempo acima se aplica a todos os widgets nesta página.",
+    "start": "Início",
+    "export": {
+      "csv": "CSV",
+      "pdf": "PDF"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "analysis": "Análise"
+  },
+  "auth": {
+    "login": "Entrar",
+    "logout": "Sair",
+    "email": "Endereço de Email",
+    "password": "Senha",
+    "signIn": "Entrar",
+    "signInTitle": "Login NexDash",
+    "signInSubtitle": "Entre para acessar seu dashboard",
+    "demoText": "Demo: qualquer email/senha funciona",
+    "backToDashboard": "Voltar ao Dashboard"
   }
 }
